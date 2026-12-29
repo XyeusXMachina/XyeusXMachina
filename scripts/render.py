@@ -3,6 +3,7 @@
 
 assets/desktop.svg  - Linux desktop: boot log, neofetch, conky widget
 assets/xyrus-top.svg - htop-style dashboard: heatmap, rank, goals, penguin, achievements
+assets/tmux.svg     - tmux: activity log, languages (df -h), this month's cal
 
 Stdlib only.  python scripts/render.py [--user NAME] [--out assets] [--selftest]
 Uses the GraphQL API when GITHUB_TOKEN is set (GitHub Actions), else the public calendar page.
@@ -505,6 +506,166 @@ def xyrus_top(s, now):
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- tmux.svg
+def fetch_languages(user, token):
+    h = {"User-Agent": "profile-render", "Accept": "application/vnd.github+json"}
+    if token:
+        h["Authorization"] = f"bearer {token}"
+    get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=30))
+    tot = {}
+    for r in get(f"https://api.github.com/users/{user}/repos?per_page=100&type=owner&sort=pushed")[:40]:
+        if not r["fork"]:
+            for k, v in get(r["languages_url"]).items():
+                tot[k] = tot.get(k, 0) + v
+    return sorted(tot.items(), key=lambda kv: -kv[1])
+
+
+def activity_log(s, n=14):
+    """A fake syslog built from the contribution calendar: one line per event, newest last."""
+    days = s["days"][-90:]
+    best = max((c for _, c, _ in s["days"][:-90]), default=0)  # records count against the whole year
+    ev, run, prev = [], 0, None
+    for d, c, _ in days:
+        if not c:
+            run = 0
+            continue
+        if prev and (d - prev).days > 3:
+            ev.append((d, "cron[1]", "y", f"woke up after {(d - prev).days - 1} idle days. coffee reheated"))
+        run = run + 1 if prev and (d - prev).days == 1 else 1
+        msg = ("small but mighty" if c == 1 else "steady build" if c < 5 else "on a roll" if c < 10
+               else "CPU overheating")
+        ev.append((d, f"commitd[{1000 + d.timetuple().tm_yday}]", "g", f"{plural(c, 'contribution')} - {msg}"))
+        if c > best and best:
+            ev.append((d, "kernel", "pe", f"new personal best: {c} in one day"))
+        best = max(best, c)
+        if run in (3, 7, 14, 30, 60, 100):
+            ev.append((d, "streakd", "m", f"{run}-day streak reached"))
+        prev = d
+    today = days[-1][0]
+    if not s["today"]:
+        ev.append((today, "commitd", "r", "waiting for today's first commit..."))
+    return ev[-n:]
+
+
+def cal_svg(s, x0, y0, delay):
+    today = s["days"][-1][0]
+    first = today.replace(day=1)
+    lv = {d: (c, l) for d, c, l in s["days"]}
+    out = [f'<text x="{x0 + 105}" y="{y0}" text-anchor="middle" class="b">{today:%B %Y}</text>',
+           f'<text x="{x0}" y="{y0 + 22}" class="dim">Su Mo Tu We Th Fr Sa</text>']
+    off = (first.weekday() + 1) % 7
+    d, i = first, 0
+    while d.month == first.month and d <= today + timedelta(40):
+        col, row = (off + i) % 7, (off + i) // 7
+        cx, cy = x0 + col * 30.2, y0 + 44 + row * 20
+        c, l = lv.get(d, (0, 0))
+        cls = "dim"
+        if d <= today and c:
+            out.append(f'<rect x="{cx - 3}" y="{cy - 14}" width="24" height="18" rx="4" fill="{HEAT[max(l, 1)]}" '
+                       f'class="cell" {dl(delay + i * .03)}><title>{plural(c, "contribution")}</title></rect>')
+            cls = "b" if l < 3 else "b crust"
+        elif d <= today:
+            cls = ""
+        if d == today:
+            out.append(f'<rect x="{cx - 4}" y="{cy - 15}" width="26" height="20" rx="5" fill="none" '
+                       f'stroke="{C["peach"] if c else C["red"]}" stroke-width="2" class="pulse"/>')
+        out.append(f'<text x="{cx + 9}" y="{cy}" text-anchor="middle" class="{cls}">{d.day}</text>')
+        d, i = d + timedelta(1), i + 1
+    return "".join(out)
+
+
+def tmux(s, now):
+    W, H = 1200, 470
+    X, Y, WW, WH = 20, 10, 1160, 450
+    MX, TOP, BOT = 640, Y + 40, Y + WH - 26
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+           f'aria-label="tmux with three panes: a live log of recent contributions, language usage as df -h, '
+           f'and this month\'s calendar with active days highlighted.">']
+    css = BASE_CSS + f"""
+.crust{{fill:{C['crust']}}} .sm{{font-size:13.5px}}
+.cell{{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1) backwards}}
+@keyframes pop{{from{{opacity:0;transform:scale(.2)}}}}
+.pulse{{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s 1.5s ease-in-out infinite}}
+@keyframes pulse{{0%,100%{{transform:scale(1);opacity:1}}50%{{transform:scale(1.25);opacity:.3}}}}
+.fill{{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);animation:fill .9s cubic-bezier(.2,.8,.3,1) forwards}}
+@keyframes fill{{to{{transform:scaleX(1)}}}}
+.new{{animation:new 2.4s ease-in-out infinite}}
+@keyframes new{{0%,100%{{fill-opacity:1}}50%{{fill-opacity:.45}}}}
+""" + REDUCED.replace(".bar{transform:none}", ".bar,.fill{transform:none}")
+    out.append(f"<defs>{shadow_filter()}</defs><style>{css}</style>")
+    out.append(window(X, Y, WW, WH, "tmux — xyrus@ustp"))
+    # pane borders, the active one in green like tmux
+    out.append(f'<line x1="{MX}" y1="{TOP}" x2="{MX}" y2="{BOT}" stroke="{C["green"]}" stroke-width="1.5"/>'
+               f'<line x1="{MX}" y1="{(TOP + BOT) / 2 - 6}" x2="{X + WW}" y2="{(TOP + BOT) / 2 - 6}" stroke="{C["s1"]}" stroke-width="1.5"/>')
+
+    # pane 0: tail -f
+    L = X + 24
+    p, t = prompt(L, TOP + 28, .2, "tail -f /var/log/commits.log", .4, .03)
+    out.append(p)
+    ev = activity_log(s)
+    for i, (d, proc, cls, msg) in enumerate(ev):
+        last = i == len(ev) - 1
+        out.append(f'<text x="{L}" y="{TOP + 58 + i * 22}" class="a sm" {dl(t + .2 + i * .12)}>'
+                   f'<tspan class="dim">{d:%b %d} </tspan><tspan class="{cls} b">{proc}</tspan><tspan class="sub">: </tspan>'
+                   f'<tspan class="{"new" if last else ""}">{esc(msg)}</tspan></text>')
+    if not ev:
+        out.append(f'<text x="{L}" y="{TOP + 58}" class="a dim" {dl(t + .2)}>(quiet... for now)</text>')
+    out.append(f'<text x="{L}" y="{TOP + 58 + len(ev) * 22}" class="a" {dl(t + .3 + len(ev) * .12)}>'
+               f'<tspan class="g blink">█</tspan></text>')
+
+    # pane 1: df -h, languages across public repos
+    R = MX + 24
+    p, t1 = prompt(R, TOP + 28, .6, "df -h /lang", .8, .04)
+    out.append(p)
+    langs = s.get("langs", [])
+    total = sum(v for _, v in langs) or 1
+    rows = langs[:5]
+    if len(langs) > 5:
+        rows.append(("other", sum(v for _, v in langs[5:])))
+    hum = lambda b: f"{b / 1e6:.1f}M" if b >= 1e6 else f"{b / 1e3:.0f}K" if b >= 1e3 else f"{b}B"
+    out.append(f'<text x="{R}" y="{TOP + 54}" class="dim a sm" {dl(t1 + .1)}>'
+               f'Filesystem          Size  Use%</text>')
+    cols = [C[c] for c in ("blue", "green", "peach", "mauve", "teal", "ov")]
+    bx, bw = R + 300, X + WW - 24 - (R + 300)
+    for i, (name, v) in enumerate(rows):
+        y, pct, d = TOP + 76 + i * 20, v / total, t1 + .2 + i * .1
+        fs = f"/dev/{name.lower().replace(' ', '-').replace('+', 'p').replace('#', 'sharp')}"[:18]
+        out.append(f'<text x="{R}" y="{y}" class="a sm" {dl(d)}>{esc(fs):<18}  '
+                   f'<tspan class="sub">{hum(v):>5}</tspan>  <tspan class="b">{pct:>4.0%}</tspan></text>'
+                   f'<rect x="{bx}" y="{y - 11}" width="{bw}" height="12" rx="3" fill="{C["s0"]}"/>'
+                   f'<rect x="{bx}" y="{y - 11}" width="{bw * max(pct, .01):.1f}" height="12" rx="3" fill="{cols[i]}" '
+                   f'class="fill" {dl(d + .1)}/>')
+    if not rows:
+        out.append(f'<text x="{R}" y="{TOP + 76}" class="dim">df: /lang: no public repos mounted</text>')
+
+    # pane 2: cal + month summary
+    my = (TOP + BOT) / 2 - 6
+    p, t2 = prompt(R, my + 26, 1.0, "cal", 1.2, .05)
+    out.append(p)
+    out.append(cal_svg(s, R, my + 50, t2 + .2))
+    today = s["days"][-1][0]
+    month = [(d, c) for d, c, _ in s["days"] if (d.year, d.month) == (today.year, today.month)]
+    act = sum(1 for _, c in month if c)
+    bd, bc = max(month, key=lambda dc: dc[1])
+    sx = R + 250
+    rows = [("active", f'<tspan class="g b">{act}</tspan>/{today.day} days'),
+            ("total", f'<tspan class="b">{s["month"]}</tspan> contributions'),
+            ("best", f'<tspan class="pe b">{bc}</tspan> on {bd:%b %d}' if bc else "not yet"),
+            ("streak", f'<tspan class="pe b">{plural(s["cur"], "day")}</tspan>'),
+            ("today", f'<tspan class="g b">✓ {s["today"]}</tspan> pushed' if s["today"]
+             else '<tspan class="r b">✗ 0</tspan> <tspan class="sub">- go push one</tspan>')]
+    for i, (k, v) in enumerate(rows):
+        out.append(f'<text x="{sx}" y="{my + 70 + i * 24}" class="a" {dl(t2 + .5 + i * .12)}>'
+                   f'<tspan class="bl b">{k:<7}</tspan>{v}</text>')
+
+    # tmux status bar
+    out.append(f'<path d="M{X} {BOT}h{WW}v14a12 12 0 0 1-12 12H{X + 12}a12 12 0 0 1-12-12z" fill="{C["green"]}"/>'
+               f'<text x="{X + 12}" y="{BOT + 18}" class="crust b" style="font-size:13px">[xyrus] 0:log* 1:lang- 2:cal</text>'
+               f'<text x="{X + WW - 12}" y="{BOT + 18}" text-anchor="end" class="crust b" style="font-size:13px">'
+               f'"XyeusXMachina" {now:%H:%M %d-%b-%y}</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
 # ---------------------------------------------------------------- main
 def selftest():
     t = date(2026, 12, 29)
@@ -515,9 +676,14 @@ def selftest():
     assert (s["cur"], s["best"], s["rank"]) == (8, 8, "script kiddie"), s
     s = stats(mk([0] * 10), t)
     assert (s["cur"], s["best"], s["rank"], s["nxt"][1]) == (0, 0, "guest", "script kiddie"), s
-    for f in (desktop, xyrus_top):                        # both render for a quiet and a busy year
+    s = stats(mk([0] * 80 + [1, 1, 1, 0, 0, 0, 0, 0, 12]), t)
+    lines = [m for *_, m in activity_log(s)]
+    assert any("3-day streak" in m for m in lines) and any("idle" in m for m in lines), lines
+    for f in (desktop, xyrus_top, tmux):                  # each renders for a quiet and a busy year
         for counts in ([0] * 371, [3] * 371):
-            svg = f(stats(mk(counts), t), datetime(2026, 12, 29, 9, tzinfo=PH))
+            st = stats(mk(counts), t)
+            st["langs"] = [("Python", 2_000_000), ("Dart", 900_000), ("C++", 5_000)] * 3
+            svg = f(st, datetime(2026, 12, 29, 9, tzinfo=PH))
             ET.fromstring(svg)  # GitHub shows a broken image for invalid XML
     print("selftest ok")
 
@@ -535,8 +701,12 @@ def main():
     now = datetime.now(PH)
     today = now.date() if any(d == now.date() for d, _, _ in days) else max(d for d, _, _ in days)
     s = stats(days, today)
+    try:
+        s["langs"] = fetch_languages(a.user, tok)
+    except Exception as e:  # the other panes still render
+        print("languages unavailable:", e)
     os.makedirs(a.out, exist_ok=True)
-    for name, f in (("desktop.svg", desktop), ("xyrus-top.svg", xyrus_top)):
+    for name, f in (("desktop.svg", desktop), ("xyrus-top.svg", xyrus_top), ("tmux.svg", tmux)):
         with open(os.path.join(a.out, name), "w", encoding="utf-8") as fh:
             fh.write(f(s, now))
     print(f"{a.user}: {s['total']} contributions, today {s['today']}, streak {s['cur']} (best {s['best']}), rank {s['rank']}")
