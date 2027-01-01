@@ -23,7 +23,7 @@ text{font-family:'JetBrains Mono','Ubuntu Mono','DejaVu Sans Mono','Cascadia Cod
 .lbl{font-size:12.5px;letter-spacing:2px;fill:#6c7086;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.a,.seg{opacity:1}.ty{fill-opacity:1}.bar{transform:none}.boot{display:none}}</style>
 <rect width="1200" height="600" rx="14" fill="url(#wp)"/><circle cx="1040" cy="130" r="330" fill="url(#glow1)"/><circle cx="120" cy="560" r="300" fill="url(#glow2)"/><path d="M0 520 Q200 450 420 505 T860 480 T1200 470 V600 H0z" fill="#ffffff" fill-opacity=".03"/><path d="M0 560 Q260 500 520 548 T1200 520 V600 H0z" fill="#ffffff" fill-opacity=".035"/>
-<rect width="1200" height="28" fill="#0a0a12" fill-opacity=".92"/><text x="16" y="19" style="font-size:13px" class="b">Activities</text><text x="600.0" y="19" text-anchor="middle" style="font-size:13px" class="b">Fri Jan 01</text><g transform="translate(1060 9)" fill="none" stroke="#cdd6f4" stroke-width="1.5"><path d="M0 6a9 9 0 0 1 12 0M2.5 8.5a5 5 0 0 1 7 0"/><circle cx="6" cy="11" r="1" fill="#cdd6f4"/><path d="M24 5h3l4-3v12l-4-3h-3z" fill="#cdd6f4" stroke="none"/><path d="M34 4q2 4 0 8"/><rect x="48" y="2" width="22" height="11" rx="2.5"/><rect x="50.5" y="4.5" width="15" height="6" rx="1" fill="#a6e3a1" stroke="none"/><path d="M71 6v3"/></g><text x="1184" y="19" text-anchor="end" style="font-size:13px" class="b">05:53</text>
+<rect width="1200" height="28" fill="#0a0a12" fill-opacity=".92"/><text x="16" y="19" style="font-size:13px" class="b">Activities</text><text x="600.0" y="19" text-anchor="middle" style="font-size:13px" class="b">Fri Jan 01</text><g transform="translate(1060 9)" fill="none" stroke="#cdd6f4" stroke-width="1.5"><path d="M0 6a9 9 0 0 1 12 0M2.5 8.5a5 5 0 0 1 7 0"/><circle cx="6" cy="11" r="1" fill="#cdd6f4"/><path d="M24 5h3l4-3v12l-4-3h-3z" fill="#cdd6f4" stroke="none"/><path d="M34 4q2 4 0 8"/><rect x="48" y="2" width="22" height="11" rx="2.5"/><rect x="50.5" y="4.5" width="15" height="6" rx="1" fill="#a6e3a1" stroke="none"/><path d="M71 6v3"/></g><text x="1184" y="19" text-anchor="end" style="font-size:13px" class="b">14:59</text>
 
 <g filter="url(#sh)"><rect x="28" y="48" width="852" height="528" rx="12" fill="#1e1e2e" fill-opacity=".97"/></g>
 <path d="M28 60a12 12 0 0 1 12-12h828a12 12 0 0 1 12 12v28h-852z" fill="#181825"/>
@@ -66,7 +66,7 @@ text{font-family:'JetBrains Mono','Ubuntu Mono','DejaVu Sans Mono','Cascadia Cod
 <text x="266" y="212" class="a" style="animation-delay:5.07s"><tspan class="bl b">Host</tspan><tspan class="sub">: </tspan>USTP · Master in Information Technology</text>
 <text x="266" y="234" class="a" style="animation-delay:5.13s"><tspan class="bl b">Kernel</tspan><tspan class="sub">: </tspan>6.12.0-machine-learning</text>
 <text x="266" y="256" class="a" style="animation-delay:5.19s"><tspan class="bl b">Uptime</tspan><tspan class="sub">: </tspan>75 active days in the last year</text>
-<text x="266" y="278" class="a" style="animation-delay:5.25s"><tspan class="bl b">Load</tspan><tspan class="sub">: </tspan>0.43 0.30 0.87 <tspan class='dim'>(commits/day 7d 30d 1y)</tspan></text>
+<text x="266" y="278" class="a" style="animation-delay:5.25s"><tspan class="bl b">Load</tspan><tspan class="sub">: </tspan>0.43 0.10 0.87 <tspan class='dim'>(commits/day 7d 30d 1y)</tspan></text>
 <text x="266" y="300" class="a" style="animation-delay:5.31s"><tspan class="bl b">Packages</tspan><tspan class="sub">: </tspan>pytorch, tensorflow, opencv, flutter, next.js</text>
 <text x="266" y="322" class="a" style="animation-delay:5.37s"><tspan class="bl b">Shell</tspan><tspan class="sub">: </tspan>zsh 5.9 + coffee</text>
 <text x="266" y="344" class="a" style="animation-delay:5.43s"><tspan class="bl b">Roles</tspan><tspan class="sub">: </tspan>ML Engineer, Full-Stack Dev, Educator, Researcher</text>
@@ -85,7 +85,7 @@ text{font-family:'JetBrains Mono','Ubuntu Mono','DejaVu Sans Mono','Cascadia Cod
 <text x="52" y="508" class="a sub" style="animation-delay:8.20s">[main <tspan class="y">2749d19</tspan>] one more push · 1 file changed, ∞ insertions(+)</text>
 <text x="52" y="530" class="a" style="animation-delay:8.49s"><tspan class="g b">xyrus@ustp</tspan><tspan class="sub">:</tspan><tspan class="bl b">~</tspan><tspan class="sub">$ </tspan><tspan class="g blink">█</tspan></text>
 <g class="a" style="animation-delay:0.40s"><text x="912" y="82" class="lbl">CONKY · LIVE</text><line x1="912" y1="92" x2="1172" y2="92" stroke="#cdd6f4" stroke-opacity=".15"/><text x="912" y="124" class="lbl">COMMITS TODAY</text><text x="912" y="178" style="font-size:52px" class="r">0</text><text x="912" y="214" class="lbl">CURRENT STREAK</text><text x="912" y="268" style="font-size:52px" class="pe">0<tspan style="font-size:16px" class="sub"> days</tspan></text><path class="flame" d="M1140 268c-16 0-24-12-20-26 3-10 10-14 10-24 8 6 12 13 11 21 3-2 5-5 5-9 7 7 12 15 12 22 0 9-7 16-18 16z" fill="#45475a"/><path class="flame" d="M1141 266c-6 0-10-5-8-11 1-4 5-6 5-10 4 3 7 7 6 11 2-1 3-3 3-5 3 3 5 7 5 9 0 4-4 6-11 6z" fill="#6c7086"/><text x="912" y="306" class="lbl">LAST 30 DAYS</text></g>
-<rect x="912.0" y="320.0" width="6.2" height="64.0" rx="1.5" fill="#a6e3a1" class="bar" style="animation-delay:0.80s"/>
+<rect x="912.0" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:0.80s"/>
 <rect x="920.6" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:0.85s"/>
 <rect x="929.2" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:0.89s"/>
 <rect x="937.8" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:0.94s"/>
@@ -111,9 +111,9 @@ text{font-family:'JetBrains Mono','Ubuntu Mono','DejaVu Sans Mono','Cascadia Cod
 <rect x="1109.8" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:1.83s"/>
 <rect x="1118.4" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:1.88s"/>
 <rect x="1127.0" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:1.93s"/>
-<rect x="1135.6" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:1.97s"/>
-<rect x="1144.2" y="352.0" width="6.2" height="32.0" rx="1.5" fill="#a6e3a1" class="bar" style="animation-delay:2.01s"/>
+<rect x="1135.6" y="320.0" width="6.2" height="64.0" rx="1.5" fill="#a6e3a1" class="bar" style="animation-delay:1.97s"/>
+<rect x="1144.2" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:2.01s"/>
 <rect x="1152.8" y="381" width="6.2" height="3.0" rx="1.5" fill="#45475a" class="bar" style="animation-delay:2.06s"/>
 <rect x="1161.4" y="381" width="6.2" height="3.0" rx="1.5" fill="#f38ba8" class="bar" style="animation-delay:2.10s"/>
-<g class="a" style="animation-delay:2.40s"><text x="912" y="416" class="sub" style="font-size:14.5px">week <tspan class="bl b">3</tspan>   month <tspan class="m b">9</tspan>   best <tspan class="pe b">6d</tspan></text><text x="912" y="452" style="font-size:14.5px">fresh start today.</text><text x="912" y="472" style="font-size:14.5px" class="sub">one small commit starts a streak.</text></g>
+<g class="a" style="animation-delay:2.40s"><text x="912" y="416" class="sub" style="font-size:14.5px">week <tspan class="bl b">3</tspan>   month <tspan class="m b">0</tspan>   best <tspan class="pe b">6d</tspan></text><text x="912" y="452" style="font-size:14.5px">fresh start today.</text><text x="912" y="472" style="font-size:14.5px" class="sub">one small commit starts a streak.</text></g>
 </svg>
