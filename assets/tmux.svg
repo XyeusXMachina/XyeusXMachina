@@ -62,5 +62,5 @@ text{font-family:'JetBrains Mono','Ubuntu Mono','DejaVu Sans Mono','Cascadia Cod
 <text x="914" y="354.0" class="a" style="animation-delay:2.09s"><tspan class="bl b">best   </tspan>not yet</text>
 <text x="914" y="378.0" class="a" style="animation-delay:2.21s"><tspan class="bl b">streak </tspan><tspan class="pe b">0 days</tspan></text>
 <text x="914" y="402.0" class="a" style="animation-delay:2.33s"><tspan class="bl b">today  </tspan><tspan class="r b">✗ 0</tspan> <tspan class="sub">- go push one</tspan></text>
-<path d="M20 434h1160v14a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12z" fill="#a6e3a1"/><text x="32" y="452" class="crust b" style="font-size:13px">[xyrus] 0:log* 1:lang- 2:cal</text><text x="1168" y="452" text-anchor="end" class="crust b" style="font-size:13px">"XyeusXMachina" 19:31 02-Jan-27</text>
+<path d="M20 434h1160v14a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12z" fill="#a6e3a1"/><text x="32" y="452" class="crust b" style="font-size:13px">[xyrus] 0:log* 1:lang- 2:cal</text><text x="1168" y="452" text-anchor="end" class="crust b" style="font-size:13px">"XyeusXMachina" 02:27 03-Jan-27</text>
 </svg>
